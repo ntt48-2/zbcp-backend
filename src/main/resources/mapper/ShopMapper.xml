@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zbcp.mapper.ShopMapper">
+    <resultMap id="shopResultMap" type="com.example.zbcp.entity.ShopEntity">
+        <id property="id" column="id"/>
+        <result property="shopCode" column="shop_code"/>
+        <result property="shopName" column="shop_name"/>
+        <result property="zipCode" column="zip_code"/>
+        <result property="address" column="address"/>
+        <result property="phoneNumber" column="phone_number"/>
+        <result property="createdAt" column="created_at"/>
+        <result property="updatedAt" column="updated_at"/>
+    </resultMap>
+    <select id="findAll" resultMap="shopResultMap">
+        SELECT
+            id,
+            shop_code,
+            shop_name,
+            zip_code,
+            address,
+            phone_number,
+            created_at,
+            updated_at
+        FROM shop
+        ORDER BY id
+    </select>
+    <select id="findById" resultMap="shopResultMap">
+       SELECT
+            id,
+            shop_code,
+            shop_name,
+            zip_code,
+            address,
+            phone_number,
+            created_at,
+            updated_at
+        FROM shop
+        WHERE id = #{id}
+    </select>
+    <insert id="insert" parameterType="com.example.zbcp.entity.ShopEntity" useGeneratedKeys="true" keyProperty="id">
+    INSERT INTO shop (
+        shop_code,
+        shop_name,
+        zip_code,
+        address,
+        phone_number,
+        created_at,
+        updated_at
+    ) VALUES (
+        #{shopCode},
+        #{shopName},
+        #{zipCode},
+        #{address},
+        #{phoneNumber},
+        #{createdAt},
+        #{updatedAt}
+    )
+</insert>
+</mapper>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.zbcp.mapper.BicycleRegistrationHistoryMapper">
+    <insert id="insert"
+            parameterType="com.example.zbcp.entity.BicycleRegistrationHistoryEntity"
+            useGeneratedKeys="true"
+            keyProperty="id">
+        INSERT INTO bicycle_registration_history (
+            registration_id,
+            operation_type,
+            registration_no,
+            frame_no,
+            maker_name,
+            model_name,
+            color,
+            user_name,
+            user_name_kana,
+            zip_code,
+            address,
+            phone_number,
+            email,
+            shop_id,
+            purchase_date,
+            status,
+            temporary_registered_at,
+            activated_at,
+            deleted_at,
+            delete_reason,
+            operated_at,
+            operated_by
+        ) VALUES (
+            #{registrationId},
+            #{operationType},
+            #{registrationNo},
+            #{frameNo},
+            #{makerName},
+            #{modelName},
+            #{color},
+            #{userName},
+            #{userNameKana},
+            #{zipCode},
+            #{address},
+            #{phoneNumber},
+            #{email},
+            #{shopId},
+            #{purchaseDate},
+            #{status},
+            #{temporaryRegisteredAt},
+            #{activatedAt},
+            #{deletedAt},
+            #{deleteReason},
+            #{operatedAt},
+            #{operatedBy}
+        )
+    </insert>
+</mapper>

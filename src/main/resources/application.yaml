@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: zbcp-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/zbcp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Tokyo
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+mybatis:
+  mapper-locations: classpath:/mapper/*.xml
+  type-aliases-package: com.example.zbcp.entity
+  configuration:
+    map-underscore-to-camel-case: true
+
+server:
+  port: 8080
