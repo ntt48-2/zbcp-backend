@@ -19,6 +19,17 @@ repositories {
 	mavenCentral()
 }
 
+configurations {
+    // 開発時だけ使う依存関係を入れるための設定
+    developmentOnly
+
+    runtimeClasspath {
+        // 実行時クラスパスに developmentOnly の依存も含める
+        // これで devtools が開発起動時に使えるようになる
+        extendsFrom developmentOnly
+    }
+}
+
 dependencies {
 	implementation 'org.springframework.boot:spring-boot-starter-validation'
 	implementation 'org.springframework.boot:spring-boot-starter-web'

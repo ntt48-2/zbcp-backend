@@ -1,0 +1,30 @@
+# Java 21 のJDK入り公式イメージを使う
+# Spring Boot を開発起動するため、JREではなくJDKを使う
+FROM eclipse-temurin:21-jdk
+
+# コンテナ内で作業するディレクトリ
+# 以降のコマンドは基本的にこの場所で実行される
+WORKDIR /workspace
+
+# 開発時に使う基本コマンドを入れておく
+# bash     : シェルスクリプト実行用
+# procps   : ps などプロセス確認用
+# findutils: find などファイル操作補助
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends bash procps findutils \
+    && rm -rf /var/lib/apt/lists/*
+
+# 起動用スクリプトをコンテナにコピー
+COPY docker/app/entrypoint.sh /entrypoint.sh
+
+# スクリプトを実行できるように権限を付ける
+RUN chmod +x /entrypoint.sh
+
+# このコンテナが使うポートを明示
+# 8080: Spring Boot のWebアプリ用
+# 5005: Javaリモートデバッグ用
+EXPOSE 8080 5005
+
+# コンテナ起動時に実行するコマンド
+# 今回はシェルスクリプト経由で Spring Boot を起動する
+ENTRYPOINT ["/entrypoint.sh"]

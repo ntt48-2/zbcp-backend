@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    # docker-compose の environment で渡した値を使う
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+
+  devtools:
+    restart:
+      # DevTools の再起動機能を有効にする
+      enabled: true

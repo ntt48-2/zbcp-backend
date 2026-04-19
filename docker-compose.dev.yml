@@ -1,0 +1,93 @@
+services:
+  app:
+    # Dockerfile.dev を使って app コンテナを作る
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+
+    # コンテナ名
+    container_name: zbcp-app-dev
+
+    # コンテナ内の作業ディレクトリ
+    working_dir: /workspace
+
+    volumes:
+      # ローカルのプロジェクト全体をコンテナの /workspace に見せる
+      # これでローカル修正がコンテナ側にも反映される
+      - .:/workspace
+
+      # Gradle の依存キャッシュ
+      # 毎回ライブラリを全部取り直さないために使う
+      - gradle-cache:/root/.gradle
+
+    ports:
+      # Spring Boot アプリ確認用
+      - "8080:8080"
+
+      # Java リモートデバッグ用
+      - "5005:5005"
+
+    environment:
+      # Spring Boot に dev プロファイルで起動してもらう
+      # application.yml + application-dev.yml が読まれる
+      SPRING_PROFILES_ACTIVE: dev
+
+      # app コンテナから db コンテナへ接続するための設定
+      # localhost ではなく db を使うのがポイント
+      SPRING_DATASOURCE_URL: "jdbc:mysql://db:3306/zbcp?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Tokyo&useUnicode=true&characterEncoding=UTF-8"
+      SPRING_DATASOURCE_USERNAME: zbcp
+      SPRING_DATASOURCE_PASSWORD: zbcp
+
+      # ここに JAVA_TOOL_OPTIONS は書かない
+      # 理由:
+      # classes --continuous と bootRun の両方に効いてしまい、
+      # 5005 のポート取り合いになるから
+
+    depends_on:
+      # db コンテナを先に起動する
+      - db
+
+  db:
+    # MySQL 公式イメージ
+    image: mysql:8.4
+
+    # コンテナ名
+    container_name: zbcp-db-dev
+
+    environment:
+      # 作成する DB 名
+      MYSQL_DATABASE: zbcp
+
+      # 一般ユーザー
+      MYSQL_USER: zbcp
+      MYSQL_PASSWORD: zbcp
+
+      # root ユーザーのパスワード
+      MYSQL_ROOT_PASSWORD: zbcp
+
+      # タイムゾーン
+      TZ: Asia/Tokyo
+
+    ports:
+      # Windows 側の 3307 で受けて、
+      # コンテナ内の MySQL 3306 に転送する
+      - "3307:3306"
+
+    volumes:
+      # DBデータの保存先
+      - mysql-data:/var/lib/mysql
+
+      # 初期化SQL一式をフォルダごとマウントする
+      # 例:
+      # docker/db/init/01_init_tables.sql
+      # docker/db/init/02_init_data.sql
+      - ./docker/db/init:/docker-entrypoint-initdb.d
+
+    command:
+      # 文字コード設定
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+
+volumes:
+  gradle-cache:
+  mysql-data:
