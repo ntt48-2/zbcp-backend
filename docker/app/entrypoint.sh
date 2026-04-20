@@ -19,8 +19,7 @@ echo "Starting Spring Boot app..."
 # Spring Boot を開発起動する
 # デバッグ設定は bootRun にだけ付ける
 # → classes --continuous 側と 5005 を取り合わない
-./gradlew bootRun --no-daemon \
-  -Dspring-boot.run.jvmArguments="-agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005"
+./gradlew bootRun --no-daemon
 
 # コンテナ終了時にバックグラウンドの continuous build も止める
 trap "kill ${GRADLE_CONT_PID}" EXIT
